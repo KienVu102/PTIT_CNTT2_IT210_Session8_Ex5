@@ -1,0 +1,18 @@
+<form th:action="@{/tour/create}" th:object="${tourDto}" method="post">
+    Mã Tour: <input type="text" th:field="*{tourCode}" />
+    <p style="color:red" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></p><br/>
+
+    Giá người lớn: <input type="number" th:field="*{adultPrice}" />
+    <p style="color:red" th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}"></p><br/>
+
+    Giá trẻ em: <input type="number" th:field="*{childPrice}" />
+    <p style="color:red" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></p><br/>
+
+    Ngày đi: <input type="date" th:field="*{startDate}" />
+    <p style="color:red" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></p><br/>
+
+    Ngày về: <input type="date" th:field="*{endDate}" />
+    <p style="color:red" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></p><br/>
+
+    <button type="submit">Tạo Tour</button>
+</form>

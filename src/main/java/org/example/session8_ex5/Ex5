@@ -1,0 +1,13 @@
+Thiết kế Kiến trúc & Logic
+
+1. Danh sách công cụ sử dụng:
+Mã Tour (tourCode): Sử dụng @Pattern (Regex) - Annotation chuẩn.
+Giá tiền (adultPrice, childPrice): Sử dụng @Positive (chuẩn) và một Class-level
+Annotation (@PriceConstraint) để so sánh hai trường này.
+Lịch trình (startDate, endDate): Sử dụng @FutureOrPresent (chuẩn) cho ngày bắt đầu và
+Class-level Annotation (@DateConstraint) để so sánh ngày kết thúc phải sau ngày bắt đầu.
+
+2. Luồng dữ liệu (Flow):
+User (Browser) -> [Submit Form] -> DispatcherServlet -> TourController (kích hoạt @Valid) -> Validator
+Engine (Kiểm tra Regex, logic ngày, logic giá) -> BindingResult (Chứa danh sách lỗi nếu có) -> Controller
+(Kiểm tra hasErrors()) -> Trả về Thymeleaf kèm dữ liệu cũ và thông báo lỗi.
